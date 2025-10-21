@@ -2,7 +2,7 @@ from typing import Any
 import httpx
 from mcp.server.fastmcp import FastMCP
 
-# Initialize FastMCP server
+# Initialise FastMCP server
 mcp = FastMCP("weather")
 
 # Constants
@@ -12,7 +12,7 @@ USER_AGENT = "weather-app/1.0"
 # Tools
 @mcp.tool()
 async def get_current_weather(latitude: float, longitude: float) -> dict[str, Any]:
-    """Get current weather for a location.
+    """Get weather for a location.
 
     Args:
         latitude: Latitude of the location
@@ -26,7 +26,7 @@ async def get_current_weather(latitude: float, longitude: float) -> dict[str, An
     return data
 
 async def make_openmeteo_request(url: str) -> dict[str, Any] | None:
-    """Make a request to the Open-Meteo API with proper error handling."""
+    """Make a request to the Open-Meteo API."""
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json"
@@ -40,5 +40,5 @@ async def make_openmeteo_request(url: str) -> dict[str, Any] | None:
             return None
 
 if __name__ == "__main__":
-    # Initialize and run the server
+    # Initialise and run the server
     mcp.run(transport='stdio')
